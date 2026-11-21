@@ -1,0 +1,7 @@
+---
+- name: Verify connectivity to the OpenSearch host
+  hosts: opensearch
+  gather_facts: false
+  tasks:
+    - name: Check Ansible connectivity
+      ansible.builtin.ping:
