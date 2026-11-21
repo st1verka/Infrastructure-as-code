@@ -1,0 +1,62 @@
+---
+- name: Download the OpenSearch package
+  ansible.builtin.get_url:
+    url: '{{ opensearch_package_url }}'
+    dest: '{{ opensearch_package_path }}'
+    mode: '0644'
+
+- name: Install the requested OpenSearch version
+  ansible.builtin.apt:
+    deb: '{{ opensearch_package_path }}'
+    policy_rc_d: 101
+  environment:
+    OPENSEARCH_INITIAL_ADMIN_PASSWORD: '{{ opensearch_admin_password }}'
+  no_log: true
+  notify: Restart OpenSearch
+
+- name: Read the OpenSearch configuration
+  ansible.builtin.slurp:
+    src: '{{ opensearch_config_path }}'
+  register: opensearch_existing_config
+
+- name: Configure OpenSearch as a single node
+  ansible.builtin.template:
+    src: opensearch.yml.j2
+    dest: '{{ opensearch_config_path }}'
+    owner: root
+    group: opensearch
+    mode: '0660'
+  notify: Restart OpenSearch
+
+- name: Apply pending OpenSearch changes
+  ansible.builtin.meta: flush_handlers
+
+- name: Enable and start OpenSearch
+  ansible.builtin.systemd_service:
+    name: opensearch
+    enabled: true
+    state: started
+
+- name: Wait for the single-node cluster
+  ansible.builtin.uri:
+    url: 'https://127.0.0.1:{{ opensearch_http_port }}/_cluster/health'
+    url_username: admin
+    url_password: '{{ opensearch_admin_password }}'
+    force_basic_auth: true
+    validate_certs: false
+    use_proxy: false
+    status_code: 200
+  register: opensearch_health
+  until:
+    - opensearch_health.status | default(0) == 200
+    - (opensearch_health.json | default({})).get('status') in ['green', 'yellow']
+    - (opensearch_health.json | default({})).get('number_of_nodes') == 1
+  retries: '{{ opensearch_health_retries }}'
+  delay: '{{ opensearch_health_delay }}'
+  no_log: true
+
+- name: Show OpenSearch cluster health
+  ansible.builtin.debug:
+    msg:
+      status: '{{ opensearch_health.json.status }}'
+      number_of_nodes: '{{ opensearch_health.json.number_of_nodes }}'

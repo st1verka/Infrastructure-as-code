@@ -1,0 +1,13 @@
+{{ opensearch_existing_config.content | b64decode | from_yaml
+   | dict2items
+   | rejectattr('key', 'in', ['cluster.initial_cluster_manager_nodes', 'cluster.initial_master_nodes'])
+   | list
+   | items2dict
+   | combine({
+       'cluster.name': opensearch_cluster_name,
+       'node.name': opensearch_node_name,
+       'network.host': '127.0.0.1',
+       'http.port': opensearch_http_port,
+       'discovery.type': 'single-node'
+     })
+   | to_nice_yaml(indent=2) }}

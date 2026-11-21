@@ -25,3 +25,6 @@
 - name: Apply the OpenSearch kernel setting
   ansible.builtin.command: sysctl -p /etc/sysctl.d/99-opensearch.conf
   when: (opensearch_current_max_map_count.stdout | int) != 262144
+
+- name: Install and configure OpenSearch
+  ansible.builtin.import_tasks: install.yml
