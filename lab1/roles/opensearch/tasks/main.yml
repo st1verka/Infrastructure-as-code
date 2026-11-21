@@ -1,0 +1,27 @@
+---
+- name: Install OpenSearch prerequisites
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - xz-utils
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Save the OpenSearch kernel setting
+  ansible.builtin.copy:
+    src: 99-opensearch.conf
+    dest: /etc/sysctl.d/99-opensearch.conf
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Read the current memory map limit
+  ansible.builtin.command: sysctl -n vm.max_map_count
+  register: opensearch_current_max_map_count
+  changed_when: false
+
+- name: Apply the OpenSearch kernel setting
+  ansible.builtin.command: sysctl -p /etc/sysctl.d/99-opensearch.conf
+  when: (opensearch_current_max_map_count.stdout | int) != 262144

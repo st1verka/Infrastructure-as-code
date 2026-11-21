@@ -1,7 +1,12 @@
 ---
-- name: Verify connectivity to the OpenSearch host
+- name: Set up the OpenSearch host
   hosts: opensearch
   gather_facts: false
-  tasks:
+  become: true
+
+  pre_tasks:
     - name: Check Ansible connectivity
       ansible.builtin.ping:
+
+  roles:
+    - opensearch
