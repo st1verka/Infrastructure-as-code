@@ -1,0 +1,11 @@
+---
+galaxy_info:
+  author: st1verka
+  description: Single-node OpenSearch and Dashboards on Ubuntu ARM64
+  license: MIT
+  min_ansible_version: '2.16'
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+dependencies: []

@@ -28,3 +28,6 @@
 
 - name: Install and configure OpenSearch
   ansible.builtin.import_tasks: install.yml
+
+- name: Install and configure OpenSearch Dashboards
+  ansible.builtin.import_tasks: dashboards.yml

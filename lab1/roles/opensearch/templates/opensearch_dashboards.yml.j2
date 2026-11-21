@@ -1,0 +1,9 @@
+server.name: {{ opensearch_dashboards_name | to_json }}
+server.host: "127.0.0.1"
+server.port: {{ opensearch_dashboards_port }}
+opensearch.hosts: ["https://127.0.0.1:{{ opensearch_http_port }}"]
+opensearch.ssl.verificationMode: none
+opensearch.username: "kibanaserver"
+opensearch.password: "kibanaserver"
+opensearch.requestHeadersAllowlist: ["authorization", "securitytenant"]
+opensearch_security.cookie.secure: false

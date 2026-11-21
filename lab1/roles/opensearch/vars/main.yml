@@ -3,3 +3,7 @@ opensearch_config_path: /etc/opensearch/opensearch.yml
 opensearch_package_name: 'opensearch-{{ opensearch_version }}-linux-arm64.deb'
 opensearch_package_url: 'https://artifacts.opensearch.org/releases/bundle/opensearch/{{ opensearch_version }}/{{ opensearch_package_name }}'
 opensearch_package_path: '/var/cache/{{ opensearch_package_name }}'
+
+opensearch_dashboards_package_name: 'opensearch-dashboards-{{ opensearch_version }}-linux-arm64.deb'
+opensearch_dashboards_package_url: 'https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/{{ opensearch_version }}/{{ opensearch_dashboards_package_name }}'
+opensearch_dashboards_package_path: '/var/cache/{{ opensearch_dashboards_package_name }}'
