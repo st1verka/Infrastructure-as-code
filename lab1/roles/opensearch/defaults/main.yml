@@ -1,0 +1,10 @@
+---
+opensearch_version: '3.8.0'
+opensearch_cluster_name: iac-lab1
+opensearch_node_name: '{{ inventory_hostname }}'
+opensearch_http_port: 9200
+opensearch_health_retries: 24
+opensearch_health_delay: 5
+
+opensearch_dashboards_name: iac-lab1-dashboards
+opensearch_dashboards_port: 5601
